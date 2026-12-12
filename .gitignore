@@ -11,3 +11,5 @@
 ._*
 .Spotlight-V100
 .Trashes
+.ideavo/project
+*.log
