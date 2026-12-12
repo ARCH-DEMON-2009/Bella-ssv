@@ -1,0 +1,48 @@
+{
+  "systemSetup": [],
+  "templateName": "custom",
+  "projectDependencies": [
+    {
+      "name": "Install Dependencies",
+      "command": "npm install"
+    }
+  ],
+  "codeChecks": [
+    {
+      "name": "Check Project Structure",
+      "command": "ls -la"
+    }
+  ],
+  "buildSteps": [
+    {
+      "name": "Verify Project Structure",
+      "command": "ls -la"
+    }
+  ],
+  "runStep": [
+    {
+      "name": "Run Dev Server",
+      "command": "http-server -p 8081 -c-1 --cors -a",
+      "port": 8081
+    }
+  ],
+  "deploySteps": [
+    {
+      "name": "Deploy to Vercel",
+      "command": "vercel deploy"
+    }
+  ],
+  "cleanupFiles": [
+    "node_modules/",
+    "models/LaMini-Flan-T5-77M/",
+    "models/whisper-asr/",
+    "models/speecht5_tts/"
+  ],
+  "packageManager": "npm",
+  "envPaths": [
+    {
+      "name": "default",
+      "path": ".env"
+    }
+  ]
+}
